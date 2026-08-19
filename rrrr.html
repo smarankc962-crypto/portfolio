@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Smaran KC, a student interested in technology, design, and purposeful projects.">
+  <title>Smaran KC — Portfolio</title>
+
+  <style>
+    /* Smaran KC Portfolio — standalone HTML and CSS only */
+
+    :root {
+      --paper: #f7f6f2;
+      --paper-deep: #ecebe5;
+      --ink: #252522;
+      --muted: #6f716b;
+      --line: #d9d8d0;
+      --accent: #b45e3c;
+      --accent-soft: #ead8cf;
+      --white: #ffffff;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --mono: "Courier New", Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 66px;
+      padding: 0 5vw;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 246, 242, 0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font: 700 13px/1 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .wordmark-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font: 700 12px/1 var(--serif);
+    }
+
+    .nav {
+      display: flex;
+      gap: clamp(13px, 2.4vw, 30px);
+      color: var(--muted);
+      font: 10px/1 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      transition: color 180ms ease;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .location {
+      color: var(--accent);
+      font: 10px/1 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      width: min(1080px, 90vw);
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+      gap: clamp(40px, 8vw, 110px);
+      align-items: end;
+      min-height: 650px;
+      padding: 120px 0 108px;
+      animation: reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .kicker {
+      color: var(--accent);
+      font: 11px/1.3 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-top: 23px;
+      font-size: clamp(4rem, 11vw, 9.4rem);
+      letter-spacing: -0.085em;
+      line-height: 0.85;
+    }
+
+    .intro {
+      max-width: 625px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+    }
+
+    .intro strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .hero-note {
+      padding: 22px 0 0 24px;
+      border-left: 1px solid var(--accent);
+      color: var(--muted);
+      font: 12px/1.7 var(--mono);
+    }
+
+    .hero-note strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font: 400 1.35rem/1.25 var(--serif);
+    }
+
+    .rule {
+      height: 1px;
+      background: var(--line);
+    }
+
+    .section {
+      padding: 92px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading-row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+
+    .section-number {
+      color: var(--accent);
+      font: 11px/1.4 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      max-width: 700px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      letter-spacing: -0.055em;
+      line-height: 1.02;
+    }
+
+    .section-copy {
+      max-width: 700px;
+      margin-left: 220px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-left: 220px;
+      margin-top: 38px;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(180, 94, 60, 0.55);
+      box-shadow: 0 16px 35px rgba(37, 37, 34, 0.08);
+    }
+
+    .card-label {
+      color: var(--accent);
+      font: 10px/1.3 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin-top: 15px;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+
+    .card .meta {
+      margin-top: 12px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .project-list {
+      margin-left: 220px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 85px minmax(0, 1fr) 145px;
+      gap: 24px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      transition: padding 180ms ease, color 180ms ease;
+    }
+
+    .project:hover {
+      padding-left: 10px;
+      color: var(--accent);
+    }
+
+    .project-index,
+    .project-type {
+      color: var(--muted);
+      font: 10px/1.5 var(--mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .project h3 {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .project p {
+      max-width: 560px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .project-type {
+      text-align: right;
+      color: var(--accent);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-left: 220px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .skill-group {
+      min-height: 180px;
+      padding: 24px;
+      background: var(--paper-deep);
+    }
+
+    .skill-group h3 {
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+    }
+
+    .skill-group ul {
+      display: grid;
+      gap: 7px;
+      margin-top: 15px;
+      color: var(--muted);
+      font: 12px/1.45 var(--mono);
+      list-style: none;
+    }
+
+    .skill-group li::before {
+      content: "—";
+      margin-right: 7px;
+      color: var(--accent);
+    }
+
+    .contact {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-left: 220px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .contact h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .contact p {
+      max-width: 460px;
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .contact-badge {
+      padding: 10px 12px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font: 10px/1.3 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 0 50px;
+      color: var(--muted);
+      font: 10px/1.5 var(--mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 800px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 14px 5vw;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .nav a {
+        white-space: nowrap;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: 560px;
+        padding: 85px 0 90px;
+      }
+
+      .hero-note {
+        max-width: 420px;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .section-heading-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .section-copy,
+      .cards,
+      .project-list,
+      .skill-grid,
+      .contact {
+        margin-left: 0;
+      }
+
+      .cards,
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        grid-template-columns: 70px minmax(0, 1fr);
+      }
+
+      .project-type {
+        grid-column: 2;
+        text-align: left;
+      }
+
+      .contact,
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        width: min(100% - 34px, 1080px);
+      }
+
+      .topbar {
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+
+      .wordmark,
+      .location,
+      .nav {
+        font-size: 9px;
+      }
+
+      h1 {
+        font-size: clamp(3.8rem, 19vw, 6.2rem);
+      }
+
+      .card,
+      .contact {
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Go to top">
+      <span class="wordmark-mark">SK</span>
+      <span>Smaran KC</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about">01. About</a>
+      <a href="#education">02. Education</a>
+      <a href="#projects">03. Projects</a>
+      <a href="#skills">04. Skills</a>
+      <a href="#contact">05. Contact</a>
+    </nav>
+
+    <span class="location">Student / Explorer</span>
+  </header>
+
+  <main id="top" class="wrap">
+    <section id="about" class="hero">
+      <div>
+        <div class="kicker">Personal portfolio / 2026</div>
+        <h1>Smaran<br>KC.</h1>
+        <p class="intro">
+          A student portfolio for <strong>Smaran KC</strong>, built around curiosity, steady learning, and an interest in making digital work that is useful, clear, and thoughtfully presented.
+        </p>
+      </div>
+
+      <aside class="hero-note">
+        <strong>Small steps.<br>Useful outcomes.</strong>
+        This portfolio is a simple record of interests, study, and projects in progress. It is designed to grow as new work is completed.
+      </aside>
+    </section>
+
+    <section id="education" class="section">
+      <div class="section-heading-row">
+        <div class="section-number">[02] // Education</div>
+        <h2 class="section-title">Learning the fundamentals, then finding better ways to use them.</h2>
+      </div>
+
+      <p class="section-copy">
+        Smaran is developing a foundation in technology, communication, and practical problem-solving. The focus is on understanding how ideas become working outcomes, not only on collecting tools.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-label">Current direction</div>
+          <h3>Technology &amp; Computing</h3>
+          <div class="meta">Student-led learning</div>
+          <p>Exploring programming, digital tools, and the basic systems behind the websites and applications people use every day.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Working style</div>
+          <h3>Learn by making</h3>
+          <div class="meta">Practice over perfection</div>
+          <p>Breaking larger problems into smaller steps, testing ideas, and improving the result through regular practice.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-heading-row">
+        <div class="section-number">[03] // Projects</div>
+        <h2 class="section-title">A few directions worth exploring.</h2>
+      </div>
+
+      <div class="project-list">
+        <article class="project">
+          <div class="project-index">01 / 04</div>
+          <div>
+            <h3>Personal Web Portfolio</h3>
+            <p>A clean, responsive space for presenting work, interests, and progress with a focus on readable content and thoughtful spacing.</p>
+          </div>
+          <div class="project-type">Web / Layout</div>
+        </article>
+
+        <article class="project">
+          <div class="project-index">02 / 04</div>
+          <div>
+            <h3>Study Notes System</h3>
+            <p>An organized digital approach for turning class notes into short references that are easier to review and share.</p>
+          </div>
+          <div class="project-type">Research / Organization</div>
+        </article>
+
+        <article class="project">
+          <div class="project-index">03 / 04</div>
+          <div>
+            <h3>Community Idea Board</h3>
+            <p>A concept for collecting small local ideas, sorting them clearly, and making it easier for people to contribute.</p>
+          </div>
+          <div class="project-type">Concept / Community</div>
+        </article>
+
+        <article class="project">
+          <div class="project-index">04 / 04</div>
+          <div>
+            <h3>Next Project</h3>
+            <p>A placeholder for the next completed experiment, assignment, or collaborative project added to the portfolio.</p>
+          </div>
+          <div class="project-type">In progress</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-heading-row">
+        <div class="section-number">[04] // Skills</div>
+        <h2 class="section-title">Useful tools, careful communication, and room to improve.</h2>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-group">
+          <h3>Digital</h3>
+          <ul>
+            <li>HTML &amp; CSS fundamentals</li>
+            <li>Document and presentation tools</li>
+            <li>Basic visual layout</li>
+          </ul>
+        </article>
+
+        <article class="skill-group">
+          <h3>Working</h3>
+          <ul>
+            <li>Clear communication</li>
+            <li>Team collaboration</li>
+            <li>Organized problem-solving</li>
+          </ul>
+        </article>
+
+        <article class="skill-group">
+          <h3>Interests</h3>
+          <ul>
+            <li>Technology and the web</li>
+            <li>Creative projects</li>
+            <li>Community-focused ideas</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-heading-row">
+        <div class="section-number">[05] // Contact</div>
+        <h2 class="section-title">Open to learning, making, and meeting people with good ideas.</h2>
+      </div>
+
+      <div class="contact">
+        <div>
+          <h2>Let’s talk.</h2>
+          <p>Contact information can be added here when Smaran is ready to publish it.</p>
+        </div>
+        <div class="contact-badge">Details available on request</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Smaran KC</span>
+      <span>Plain HTML / CSS portfolio</span>
+    </footer>
+  </main>
+</body>
+</html>
