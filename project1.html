@@ -1,0 +1,466 @@
+/* =========================================================
+   GreenCart — shared stylesheet
+   A small houseplant shop. Design language borrows from a
+   paper till receipt: dashed rules, mono numerals, a rotated
+   ink stamp — because a "cart" ultimately ends in a receipt.
+   ========================================================= */
+
+:root {
+  /* --- color tokens --- */
+  --paper: #eff2e9;      /* page background, pale sage paper */
+  --surface: #fbfaf4;    /* cards, receipt body */
+  --ink: #1c2b1e;        /* primary text, deep forest ink */
+  --ink-soft: #55614f;   /* secondary text */
+  --primary: #2f5233;    /* botanical green — buttons, links */
+  --primary-dark: #203a24;
+  --accent: #b8860b;     /* muted gold — prices, tags */
+  --stamp: #a63a3a;      /* brick red — badges, stamp, alerts */
+  --line: #d8dccb;       /* hairline borders */
+
+  /* --- type --- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Work Sans", -apple-system, Segoe UI, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img, svg { max-width: 100%; display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------------- header ---------------- */
+
+.site-header {
+  background: var(--primary-dark);
+  color: var(--surface);
+  border-bottom: 4px solid var(--accent);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.logo span { color: var(--accent); font-style: normal; }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.main-nav a {
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+}
+.main-nav a:hover { opacity: 1; text-decoration: underline; }
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cart-badge {
+  background: var(--stamp);
+  color: var(--surface);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  min-width: 1.4em;
+  text-align: center;
+  padding: 0.05em 0.45em;
+}
+
+/* ---------------- hero ---------------- */
+
+.hero {
+  padding: 4.5rem 0 3rem;
+  text-align: left;
+}
+
+.hero .eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  color: var(--stamp);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.05;
+  margin: 0.4rem 0 1rem;
+  max-width: 14ch;
+}
+
+.hero p {
+  max-width: 46ch;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+/* ---------------- product grid ---------------- */
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.5rem;
+  margin: 2.5rem 0 1.75rem;
+}
+
+.section-heading h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.section-heading .count {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 20px rgba(28, 43, 30, 0.08);
+}
+
+/* checkbox-driven "add to cart" state — no JS needed */
+.add-toggle { position: absolute; opacity: 0; pointer-events: none; }
+
+.product-card:has(.add-toggle:checked) {
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(28, 43, 30, 0.12);
+}
+
+.product-photo {
+  width: 100%;
+  aspect-ratio: 1 / 0.8;
+  border-radius: 8px;
+  background: #e3ead9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 0.1rem;
+}
+
+.product-latin {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin: 0 0 0.75rem;
+}
+
+.product-price {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+
+.add-btn {
+  width: 100%;
+  text-align: center;
+  padding: 0.65rem 1rem;
+  border: 1.5px solid var(--primary);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.add-btn:hover { background: var(--primary); color: var(--surface); }
+
+.label-added { display: none; }
+.add-toggle:checked ~ .add-btn {
+  background: var(--primary);
+  color: var(--surface);
+}
+.add-toggle:checked ~ .add-btn .label-default { display: none; }
+.add-toggle:checked ~ .add-btn .label-added { display: inline; }
+
+/* ---------------- receipt (cart page) ---------------- */
+
+.receipt-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 3.5rem 1.5rem 5rem;
+}
+
+.receipt {
+  background: var(--surface);
+  width: 100%;
+  max-width: 480px;
+  padding: 2.25rem 2rem 2.5rem;
+  box-shadow: 0 12px 30px rgba(28, 43, 30, 0.1);
+  position: relative;
+}
+
+.scallop {
+  height: 14px;
+  background-image: radial-gradient(circle at 10px 0, transparent 10px, var(--paper) 10.5px);
+  background-size: 20px 14px;
+  background-repeat: repeat-x;
+  margin: 0 -2rem;
+}
+.scallop.top { transform: rotate(180deg); margin-bottom: 1.25rem; }
+.scallop.bottom { margin-top: 1.25rem; }
+
+.receipt h1 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin: 0 0 0.25rem;
+  text-align: center;
+}
+
+.receipt-meta {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.item-info { display: flex; gap: 0.85rem; align-items: center; }
+
+.item-emoji {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  background: #e3ead9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.item-name { margin: 0; font-weight: 600; font-size: 0.95rem; }
+.item-qty {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.item-total {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 1.25rem 0;
+}
+
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.3rem 0;
+  color: var(--ink-soft);
+}
+
+.receipt-line.total {
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding-top: 0.6rem;
+}
+
+.checkout-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 1.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--primary);
+  color: var(--surface);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.checkout-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+.continue-link {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
+/* ---------------- confirmation ---------------- */
+
+.confirm-wrap {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.confirm-card { max-width: 460px; }
+
+.stamp {
+  display: inline-block;
+  border: 4px solid var(--stamp);
+  color: var(--stamp);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.75rem 1.5rem;
+  transform: rotate(-5deg);
+  border-radius: 4px;
+  margin-bottom: 1.75rem;
+}
+
+.confirm-card h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 0 0 0.75rem;
+}
+
+.confirm-card p {
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+}
+
+.order-number {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.shop-more-btn {
+  display: inline-block;
+  padding: 0.8rem 1.75rem;
+  background: var(--primary);
+  color: var(--surface);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.shop-more-btn:hover { background: var(--primary-dark); }
+
+/* ---------------- footer ---------------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0;
+  margin-top: 2rem;
+}
+
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------- responsive ---------------- */
+
+@media (max-width: 640px) {
+  .site-header .wrap { flex-direction: column; gap: 0.75rem; padding-block: 1rem; }
+  .hero { padding-top: 2.5rem; text-align: center; }
+  .hero h1 { max-width: none; }
+  .hero p { margin-inline: auto; }
+  .section-heading { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+}
